@@ -167,3 +167,84 @@
     .b-team { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
   }
 </style>
+<style>
+.b-hook { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 500; font-size: 1.05rem; color: var(--b-blue) !important; margin: 0 0 0.55rem !important; }
+.b-lang { display: inline-flex; align-items: center; margin: 0 0.6rem; }
+.b-lang button { border: 1px solid var(--b-line); background: var(--b-paper); color: var(--b-slate); font-size: 0.72rem; font-weight: 600; line-height: 1; padding: 0.38rem 0.5rem; cursor: pointer; }
+.b-lang button:first-child { border-radius: 7px 0 0 7px; }
+.b-lang button:last-child { border-radius: 0 7px 7px 0; border-left: 0; }
+.b-lang button[aria-pressed="true"] { background: var(--b-blue); border-color: var(--b-blue); color: #fff; }
+html[data-theme="dark"] .b-lang button[aria-pressed="true"] { color: #0b1426; }
+@media (min-width: 576px) and (max-width: 860px) {
+#navbarNav .navbar-nav { flex-wrap: wrap !important; justify-content: flex-end; row-gap: 0.2rem; }
+.navbar .nav-link { font-size: 0.82rem; padding-left: 0.3rem !important; padding-right: 0.3rem !important; }
+.b-lang { margin: 0 0.3rem; }
+}
+</style>
+<script>
+/* EN | TR switch. Turkish texts are in _data/tr.yml. A page can be opened in Turkish with ?lang=tr */
+(function () {
+var TR = {{ site.data.tr | jsonify }};
+var root = document.documentElement, lang = "en", seen = [], has = Object.prototype.hasOwnProperty;
+var asked = (location.search.match(/[?&]lang=(tr|en)\b/) || [])[1];
+try { lang = asked || localStorage.getItem("brain-lang") || "en"; if (asked) { localStorage.setItem("brain-lang", asked); } } catch (e) { lang = asked || "en"; }
+function norm(s) { return s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, " ").trim(); }
+function one(k) {
+if (has.call(TR, k)) { return TR[k]; }
+var m = k.match(/^(.+?)(\*| \(\d+\))$/);
+return m && has.call(TR, m[1]) ? TR[m[1]] + m[2] : null;
+}
+function translate(s) {
+var k = norm(s), t = k ? one(k) : null;
+if (t === null && k.indexOf("\u00b7") > -1) {
+var hit = false;
+t = k.split("\u00b7").map(function (p) { var r = one(p.trim()); if (r === null) { return p.trim(); } hit = true; return r; }).join(" \u00b7 ").trim();
+if (!hit) { t = null; }
+}
+return t === null ? null : s.match(/^\s*/)[0] + t + s.match(/\s*$/)[0];
+}
+function visit(n) {
+if (n.nodeType === 3) {
+var tag = n.parentNode && n.parentNode.nodeName;
+if (tag === "SCRIPT" || tag === "STYLE" || (n.bTr !== undefined && n.nodeValue === n.bTr)) { return; }
+var t = translate(n.nodeValue);
+if (t !== null) { n.bEn = n.nodeValue; n.bTr = t; seen.push(n); n.nodeValue = t; }
+} else if (n.nodeType === 1 && n.nodeName !== "SCRIPT" && n.nodeName !== "STYLE") {
+for (var c = n.firstChild; c; c = c.nextSibling) { visit(c); }
+}
+}
+var title = document.title;
+function apply() {
+root.lang = lang;
+if (lang === "tr") {
+visit(document.body);
+document.title = title.split("|").map(function (p) { return translate(p) || p; }).join("|");
+} else {
+seen.forEach(function (n) { if (n.nodeValue === n.bTr) { n.nodeValue = n.bEn; } });
+seen = [];
+document.title = title;
+}
+document.querySelectorAll(".b-lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+}
+var menu = document.querySelector("#navbarNav .navbar-nav");
+if (menu && !menu.querySelector(".b-lang")) {
+var li = document.createElement("li");
+li.className = "b-lang";
+li.innerHTML = '<button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="tr" lang="tr" aria-label="Türkçe">TR</button>';
+li.addEventListener("click", function (e) {
+var b = e.target.closest("button");
+if (!b || b.dataset.lang === lang) { return; }
+lang = b.dataset.lang;
+try { localStorage.setItem("brain-lang", lang); } catch (err) {}
+apply();
+});
+menu.insertBefore(li, menu.querySelector(".toggle-container"));
+}
+apply();
+if (lang === "tr" && window.MutationObserver) {
+var mo = new MutationObserver(function (list) { if (lang === "tr") { list.forEach(function (m) { m.addedNodes.forEach(visit); }); } });
+mo.observe(document.body, { childList: true, subtree: true });
+document.addEventListener("DOMContentLoaded", function () { mo.disconnect(); apply(); });
+}
+})();
+</script>
