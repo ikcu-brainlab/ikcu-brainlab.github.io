@@ -21,8 +21,8 @@ nav_order: 2
     <div class="roles">Assistant Professor of Biomedical Engineering<br>Director &amp; Principal Investigator, BRAIN Lab<br>Vice Dean, Faculty of Engineering and Architecture</div>
     <p>Dr. Özdemir's research focuses on artificial intelligence in healthcare, with emphasis on biomedical signal and image processing, computational neuroscience, deep learning architectures and predictive medicine. From 2022 to 2024 he was a Visiting Research Scholar at the Berenson-Allen Center for Noninvasive Brain Stimulation, Beth Israel Deaconess Medical Center, Harvard Medical School, where he worked on EEG biomarkers and the therapeutic efficacy of repetitive TMS in Alzheimer's disease. He also serves as Senior Associate Editor of <em>BMC Medical Informatics and Decision Making</em>.</p>
     <div class="b-metrics">
-      <div>1,700+<span>Citations*</span></div>
-      <div>19<span>h-index*</span></div>
+      <div>1,700+<span>Citations</span></div>
+      <div>19<span>h-index</span></div>
       <div>Top 0.5%<span>ScholarGPS 2024</span></div>
     </div>
     <div class="b-icons">
@@ -46,7 +46,6 @@ nav_order: 2
       </ul>
       <p class="b-muted">AI in healthcare · Computational neuroscience · Deep learning · Biomedical signal processing · Medical image analysis · Neuroimaging · Transcranial magnetic stimulation · Explainable AI · Predictive medicine · Digital health</p>
     </details>
-    <p class="b-muted" style="font-size:.78rem;margin-top:.8rem">* Metrics as reported in the 2026 CV.</p>
   </div>
 </div>
 

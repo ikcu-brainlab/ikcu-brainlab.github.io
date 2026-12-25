@@ -26,12 +26,6 @@ latest_posts:
     <a class="b-btn solid" href="{{ '/research/' | relative_url }}">Explore our research <i class="fa-solid fa-arrow-right"></i></a>
     <a class="b-btn ghost" href="{{ '/publications/' | relative_url }}">Our publications</a>
   </div>
-  <div class="b-stats">
-    <div>1,700+<span>CITATIONS*</span></div>
-    <div>19<span>H-INDEX*</span></div>
-    <div>2025<span>ESTABLISHED</span></div>
-  </div>
-  <div class="b-note">* Academic metrics of the principal investigator, as reported in the 2026 CV.</div>
 </section>
 
 <div class="b-split">
@@ -65,6 +59,16 @@ latest_posts:
     <div class="meta">TÜBİTAK 1005 · 2026 · Funding approved</div>
     <h4><a href="{{ '/projects/' | relative_url }}#ast">AI-Supported Modular Optical Platform for Automated Antimicrobial Susceptibility Testing</a></h4>
     <p>Optical sensing, controlled incubation and machine learning for faster, automated antimicrobial susceptibility assessment.</p>
+  </div>
+  <div>
+    <div class="meta">TÜSEB Group B · 2026 · Funding approved</div>
+    <h4><a href="{{ '/projects/' | relative_url }}#parathyroid">Development of a Parathyroid Adenoma Localization and Clinical Decision Support System Based on the Integration of Multimodal Imaging and Clinical Data with Artificial Intelligence in Primary Hyperparathyroidism</a></h4>
+    <p>Multimodal medical imaging and clinical data combined with AI to locate parathyroid adenomas before surgery.</p>
+  </div>
+  <div>
+    <div class="meta">TÜSEB Group B · 2026 · Funding approved</div>
+    <h4><a href="{{ '/projects/' | relative_url }}#smart-pr">SMART-PR: Development and Pilot Clinical Evaluation of a Parameter-Driven, Explainable Clinical Decision Support Software for Pulmonary Rehabilitation and Ventilator Weaning in Intensive Care</a></h4>
+    <p>Explainable decision support for pulmonary rehabilitation and ventilator weaning in intensive care.</p>
   </div>
   <div>
     <div class="meta">European Union · Interreg NEXT MED · 2025–2028</div>
