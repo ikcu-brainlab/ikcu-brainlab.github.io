@@ -14,15 +14,12 @@ body { overflow-x: clip; }
 .b-sim p { color: #dbe4f0; max-width: 25rem; font-size: 1.05rem; line-height: 1.65; }
 .b-sim .bar { position: absolute; left: 0; right: 0; bottom: 106px; pointer-events: none; }
 .b-sim .bar > div { max-width: 930px; margin: 0 auto; padding: 0 15px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; justify-content: flex-end; font-size: 0.86rem; color: #a3b2c7; }
-.b-sim .bar b { color: #fff; font-weight: 600; }
-.b-sim .bar span { margin-right: auto; color: #b6c4d8 !important; }
 .b-sim .bar button { min-height: 36px; padding: 0 13px; border-radius: 8px; border: 1px solid rgba(255,255,255,.28); background: rgba(10,19,38,.7); color: #fff; font-size: 0.84rem; font-weight: 500; cursor: pointer; }
 .b-sim .bar button:hover { border-color: #5eead4; color: #5eead4; }
 .b-sim :focus-visible { outline: 2px solid #5eead4; outline-offset: 3px; }
 @media (max-width: 860px) {
-.b-sim .in { padding: 36px 20px 470px; min-height: 0; }
+.b-sim .in { padding: 36px 20px 440px; min-height: 0; }
 .b-sim .bar > div { padding: 0 20px; justify-content: flex-start; }
-.b-sim .bar span { flex: 0 0 100%; min-height: 2.6em; }
 }
 </style>
 <section class="b-sim" id="sim">
@@ -36,14 +33,13 @@ body { overflow-x: clip; }
 <a class="b-btn ghost" href="{{ '/publications/' | relative_url }}">Our publications</a>
 </div>
 </div>
-<div class="bar"><div><span class="say"></span><button type="button" class="fire"></button><button type="button" class="stop"></button></div></div>
+<div class="bar"><div><button type="button" class="fire"></button><button type="button" class="stop"></button></div></div>
 </section>
 <script>
-/* Neural network scene on the home page: branching neurons that charge near the pointer, fire and pass the signal on, with EEG-like traces. They float as in a snow globe: moving the pointer stirs them and the glowing particles. Illustrative only. Texts are [English, Turkish]. */
+/* Neural network scene on the home page: branching neurons that charge near the pointer, fire and pass the signal on, with EEG-like traces. They float as in a snow globe: moving the pointer stirs them and the glowing particles. Illustrative only. Kept light on purpose: capped at 60 frames, fewer pixels on large screens, and it steps down by itself on slow devices. Texts are [English, Turkish]. */
 (function () {
-var box = document.getElementById("sim"), cv = box.querySelector("canvas"), g = cv.getContext("2d"), root = document.documentElement;
+var box = document.getElementById("sim"), cv = box.querySelector("canvas"), g = cv.getContext("2d", { alpha: false }), root = document.documentElement;
 var TXT = {
-hint: ["Stir the neurons with your pointer, click to send a pulse. Illustrative simulation.", "Nöronları karıştırmak için üzerlerinde gezin, darbe göndermek için tıklayın. Temsilî simülasyon."],
 fire: ["Send a pulse", "Darbe gönder"], stop: ["Pause", "Durdur"], go: ["Play", "Oynat"]
 };
 function L(p) { return p[root.lang === "tr" ? 1 : 0]; }
@@ -53,7 +49,7 @@ function mix(c, k) { return [Math.round(c[0] + (255 - c[0]) * k), Math.round(c[1
 var seed = 7;
 function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
 function sheet(w, h, d) { var c = document.createElement("canvas"); c.width = Math.ceil(w * d); c.height = Math.ceil(h * d); var k = c.getContext("2d"); k.scale(d, d); k.lineCap = "round"; k.lineJoin = "round"; return k; }
-var EEG = 94, W = 0, H = 0, D = 1, FH = 0, small = false, N = [], AX = [], back = null, base = null, sprite = {};
+var Q = 16, EEG = 94, W = 0, H = 0, D = 1, FH = 0, small = false, N = [], AX = [], back = null, base = null, sprite = {};
 /* one neuron: tapered branches as [x0, y0, x1, y1, width], tips and spines, all relative to the cell body */
 function grow(n, x, y, a, w, len, depth) {
 var steps = Math.round(len / 5), bend = (rnd() - 0.5) * 0.07;
@@ -84,43 +80,48 @@ function dotFor(c) {
 var id = c.join(); if (sprite[id]) { return sprite[id]; }
 var k = sheet(64, 64, 1), a = k.createRadialGradient(32, 32, 0, 32, 32, 32);
 a.addColorStop(0, "rgba(255,255,255,1)"); a.addColorStop(0.14, rgba(mix(c, 0.5), 0.95)); a.addColorStop(0.4, rgba(c, 0.26)); a.addColorStop(1, rgba(c, 0));
-k.fillStyle = a; k.fillRect(0, 0, 64, 64); return sprite[id] = k.canvas;
+k.fillStyle = a; k.fillRect(0, 0, 64, 64); sprite[id] = k.canvas; if (window.createImageBitmap) { createImageBitmap(k.canvas).then(function (b) { sprite[id] = b; }, function () {}); } return sprite[id];
 }
 function build() {
 seed = 7; N = []; AX = []; bolts = []; rings = [];
-var gap = small ? 118 : 150, tries = 0, want = Math.round(W * FH / (gap * gap) * 0.82);
+var gap = small ? 118 : 150, tries = 0, want = Math.round(W * FH / (gap * gap) * 0.72);
 while (N.length < want && tries++ < 4000) {
 var x = rnd() * W, y = 24 + rnd() * (FH - 48), ok = N.every(function (n) { return Math.hypot(n.x - x, n.y - y) > gap * 0.86; });
 if (ok) { N.push(cell(x, y, (small ? 0.74 : 0.92) + rnd() * 0.36)); }
 }
-var sd = Math.min(D, 1.5);
 N.forEach(function (n) {
-var R = 0; n.seg.forEach(function (s) { R = Math.max(R, Math.abs(s[2]), Math.abs(s[3])); }); R += 22; n.R = R;
-var k = sheet(R * 2, R * 2, sd); k.translate(R, R); k.shadowColor = rgba(n.c, 1); k.shadowBlur = 13 * sd; paintCell(k, n, mix(n.c, 0.35), mix(n.c, 0.7), 1); k.shadowBlur = 0; paintCell(k, n, mix(n.c, 0.72), [255, 255, 255], 0.85); n.lit = k.canvas;
-k = sheet(R * 2, R * 2, D); k.translate(R, R); paintCell(k, n, [n.c[0] * 0.5 | 0, n.c[1] * 0.5 | 0, n.c[2] * 0.62 | 0], [n.c[0] * 0.78 | 0, n.c[1] * 0.78 | 0, n.c[2] * 0.85 | 0], 0.95); n.dim = k.canvas;
+var R = 0; n.seg.forEach(function (s) { R = Math.max(R, Math.abs(s[2]), Math.abs(s[3])); }); R += 17; n.R = R; n.S = R - 13;
+var k = sheet(R * 2, R * 2, D); k.translate(R, R); k.shadowColor = rgba(n.c, 1); k.shadowBlur = 13 * D; paintCell(k, n, mix(n.c, 0.35), mix(n.c, 0.7), 1); k.shadowBlur = 0; paintCell(k, n, mix(n.c, 0.72), [255, 255, 255], 0.85); n.lit = k.canvas;
+k = sheet(n.S * 2, n.S * 2, D); k.translate(n.S, n.S); paintCell(k, n, [n.c[0] * 0.5 | 0, n.c[1] * 0.5 | 0, n.c[2] * 0.62 | 0], [n.c[0] * 0.78 | 0, n.c[1] * 0.78 | 0, n.c[2] * 0.85 | 0], 0.95); n.dim = k.canvas;
 var near = N.filter(function (m) { return m !== n; }).sort(function (a, b) { return Math.hypot(a.x - n.x, a.y - n.y) - Math.hypot(b.x - n.x, b.y - n.y); });
 [near[Math.floor(rnd() * 3)], near[3 + Math.floor(rnd() * 3)], rnd() < 0.5 ? near[7 + Math.floor(rnd() * 6)] : null].forEach(function (m) {
 if (!m) { return; }
 var t = m.tip.slice().sort(function (a, b) { return Math.hypot(m.x + a[0] - n.x, m.y + a[1] - n.y) - Math.hypot(m.x + b[0] - n.x, m.y + b[1] - n.y); })[Math.floor(rnd() * 3)];
 var ex = m.x + t[0], ey = m.y + t[1], dx = ex - n.x, dy = ey - n.y, d = Math.hypot(dx, dy), b = (rnd() - 0.5) * 0.5, w1 = 3 + rnd() * 5, w2 = rnd() * 6, pts = [];
-for (var i = 0; i <= 44; i++) { var p = i / 44, e = Math.sin(p * 3.1416), o = e * d * b * 0.55 + Math.sin(p * w1 + w2) * 7 * e; pts.push([n.x + dx * p - dy / d * o, n.y + dy * p + dx / d * o]); }
+for (var i = 0; i <= Q; i++) { var p = i / Q, e = Math.sin(p * 3.1416), o = e * d * b * 0.55 + Math.sin(p * w1 + w2) * 7 * e; pts.push([n.x + dx * p - dy / d * o, n.y + dy * p + dx / d * o]); }
 var ax = { a: n, b: m, d: d, tip: t, home: pts, pts: pts.map(function (p) { return p.slice(); }) }; n.out.push(ax); AX.push(ax);
 });
 });
+/* ready-made bitmaps draw much faster than canvases on integrated graphics */
+if (window.createImageBitmap) { N.forEach(function (n) { ["lit", "dim"].forEach(function (k) { createImageBitmap(n[k]).then(function (b) { n[k] = b; }, function () {}); }); }); }
 /* far, out-of-focus layer */
 var bk = sheet(W + 80, FH + 60, 0.5);
 for (var i = 0; i < want * 1.1; i++) { var c = cell(rnd() * (W + 80), rnd() * (FH + 60), 0.55 + rnd() * 0.3); bk.save(); bk.translate(c.x, c.y); paintCell(bk, c, [58, 92, 160], [80, 120, 200], 0.55); bk.restore(); }
-var soft = sheet(W + 80, FH + 60, 0.5); soft.filter = "blur(1.6px)"; soft.globalAlpha = 0.5; soft.drawImage(bk.canvas, 0, 0, W + 80, FH + 60); back = soft.canvas;
+var soft = sheet(W + 80, FH + 60, 0.5); soft.fillStyle = "#070d1f"; soft.fillRect(0, 0, W + 80, FH + 60); soft.filter = "blur(1.6px)"; soft.globalAlpha = 0.5; soft.drawImage(bk.canvas, 0, 0, W + 80, FH + 60); back = soft.canvas; if (window.createImageBitmap) { createImageBitmap(back).then(function (b) { back = b; }, function () {}); }
 /* glowing particles that settle like snow */
-F = []; for (i = 0; i < Math.min(460, Math.round(W * FH / 1900)); i++) { var z = rnd(); F.push({ x: rnd() * W, y: rnd() * FH, vx: 0, vy: 0, z: z, r: 0.9 + z * z * 2.3, c: HUE[Math.floor(rnd() * HUE.length)], ph: rnd() * 6.28, lie: 0, floor: FH - 3 - rnd() * 9 }); }
+F = []; for (i = 0; i < Math.round(Math.min(170, W * FH / 4600) * (level > 1 ? 0.5 : 1)); i++) { var z = rnd(); F.push({ x: rnd() * W, y: rnd() * FH, vx: 0, vy: 0, z: z, r: 1.1 + z * z * 2.3, c: HUE[Math.floor(rnd() * HUE.length)], ph: rnd() * 6.28, lie: 0, floor: FH - 3 - rnd() * 9 }); }
 base = true;
+var s = small ? g.createLinearGradient(0, 0, 0, FH) : g.createLinearGradient(0, 0, W / 2 + 130, 0);
+s.addColorStop(0, "rgba(7,13,31," + (small ? 0.9 : 0.25) + ")"); if (!small) { s.addColorStop(Math.max(0.05, (W / 2 - 470) / (W / 2 + 130)), "rgba(7,13,31,.76)"); } s.addColorStop(small ? 0.38 : 0.76, "rgba(7,13,31," + (small ? 0.78 : 0.66) + ")"); s.addColorStop(small ? 0.56 : 1, "rgba(7,13,31,0)");
+veil1 = s;
+var fb = g.createLinearGradient(0, FH - 90, 0, FH); fb.addColorStop(0, "rgba(5,9,22,0)"); fb.addColorStop(1, "rgba(5,9,22,.9)"); veil2 = fb;
 }
-var mx = -999, my = -999, inside = false, near = 0, px = 0, first = true, cap = 2, F = [], pvx = 0, pvy = 0, lx = null, ly = 0, bolts = [], rings = [], t = 0, STEP = 1 / 60, LEN = 1200, head = 0;
+var level = 0, veil1 = null, veil2 = null, mx = -999, my = -999, inside = false, near = 0, px = 0, first = true, F = [], pvx = 0, pvy = 0, lx = null, ly = 0, bolts = [], rings = [], t = 0, w = 0, STEP = 0.011, LEN = 1800, head = 0;
 var CH = [{ id: "Fz", c: [86, 156, 255], f: 7.5, a: 0.8 }, { id: "Cz", c: [45, 212, 191], f: 5.4, a: 0.9 }, { id: "Oz", c: [167, 139, 250], f: 4.2, a: 1.2 }];
 CH.forEach(function (c) { c.y = new Float32Array(LEN); c.x = 0; c.v = 0; c.n = 0; c.act = 0; });
 function fire(n) {
 n.v = 0; n.rest = 0.42; n.glow = 1; CH[Math.min(2, Math.max(0, Math.floor(n.x / W * 3)))].act += 1;
-if (bolts.length < 160) { n.out.forEach(function (x) { bolts.push({ x: x, p: 0 }); }); }
+if (bolts.length < 60) { n.out.forEach(function (x) { bolts.push({ x: x, p: 0 }); }); }
 }
 /* spin a point of a neuron with its body */
 function at(n, p) { return [n.x + p[0] - p[1] * n.q, n.y + p[1] + p[0] * n.q]; }
@@ -147,7 +148,7 @@ t += STEP; near += ((inside ? 1 : 0) - near) * 0.09; float();
 N.forEach(function (n) {
 n.glow *= n.glow > 0.5 ? 0.965 : 0.94;
 if (n.rest > 0) { n.rest -= STEP; return; }
-n.v += STEP * (0.12 - n.v * 0.4) + (Math.random() < 0.006 ? 0.4 : 0);
+n.v += STEP * (0.12 - n.v * 0.4) + (Math.random() < 0.003 ? 0.4 : 0);
 if (inside) { var d = Math.hypot(n.x - mx, n.y - my); if (d < 170) { n.v += STEP * 3.4 * (1 - d / 170); } }
 if (n.v > 1) { fire(n); }
 });
@@ -162,41 +163,51 @@ F.forEach(function (f) { var dx = f.x - o.x, dy = f.y - o.y, d = Math.hypot(dx, 
 N.forEach(function (n) { var d = Math.hypot(n.x - o.x, n.y - o.y) || 1; if (d >= r0 && d < o.r) { var p = 110 * Math.max(0, 1 - d / 820); n.vx += (n.x - o.x) / d * p; n.vy += (n.y - o.y) / d * p; } if (d >= r0 && d < o.r && d < 760) { fire(n); } });
 if (o.r > 820) { rings.splice(i, 1); }
 }
+waves();
+}
+function waves() {
 CH.forEach(function (c, i) {
 c.v += STEP * (-900 * c.x - 8 * c.v + c.act * 1500); c.x += STEP * c.v; c.act *= 0.7; c.n = c.n * 0.84 + (Math.random() - 0.5) * 0.5;
-c.y[head] = c.a * Math.sin(6.2832 * c.f * 0.5 * t + i) * (0.6 + 0.4 * Math.sin(t * 0.8 + i * 2)) + c.n * 0.7 - c.x;
+c.y[head] = c.a * Math.sin(6.2832 * c.f * 0.5 * w + i) * (0.6 + 0.4 * Math.sin(w * 0.8 + i * 2)) + c.n * 0.7 - c.x;
 });
-head = (head + 1) % LEN;
+w += STEP; head = (head + 1) % LEN;
 }
-function trail(p, a, b) { g.beginPath(); for (var i = a; i <= b; i++) { if (i > a) { g.lineTo(p[i][0], p[i][1]); } else { g.moveTo(p[i][0], p[i][1]); } } }
+/* point and piece of a fibre at fractional positions */
+function on(p, k) { var i = Math.min(Q - 1, Math.floor(k)), f = k - i; return [p[i][0] + (p[i + 1][0] - p[i][0]) * f, p[i][1] + (p[i + 1][1] - p[i][1]) * f]; }
+function trail(p, a, b) { var q = on(p, a); g.beginPath(); g.moveTo(q[0], q[1]); for (var i = Math.floor(a) + 1; i < b; i++) { g.lineTo(p[i][0], p[i][1]); } q = on(p, b); g.lineTo(q[0], q[1]); }
 function arc(x0, y0, x1, y1, k, c, al) {
 var dx = x1 - x0, dy = y1 - y0, d = Math.hypot(dx, dy) || 1, n = 14; g.beginPath();
 for (var i = 0; i <= n; i++) { var p = i / n, e = Math.sin(p * 3.1416), o = (Math.sin(p * 7 + t * 9 + k) + 0.6 * Math.sin(p * 17 - t * 14 + k * 2.3) + 0.35 * Math.sin(p * 31 + t * 23 + k)) * e * (3 + d * 0.055); var X = x0 + dx * p - dy / d * o, Y = y0 + dy * p + dx / d * o; if (i) { g.lineTo(X, Y); } else { g.moveTo(X, Y); } }
 [[9, c, 0.09], [3.6, c, 0.28], [1.1, mix(c, 0.8), 0.95]].forEach(function (s) { g.lineWidth = s[0]; g.strokeStyle = rgba(s[1], s[2] * al); g.stroke(); });
 }
-function turn(n, im) { g.save(); g.translate(n.x, n.y); g.rotate(n.q); g.drawImage(im, -n.R, -n.R, n.R * 2, n.R * 2); g.restore(); }
+function turn(n, im, R) { g.save(); g.translate(n.x, n.y); g.rotate(n.q); g.drawImage(im, -R, -R, R * 2, R * 2); g.restore(); }
 function draw() {
 if (!base) { return; }
-g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; g.fillStyle = "#070d1f"; g.fillRect(0, 0, W, H);
+g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
 g.save(); g.beginPath(); g.rect(0, 0, W, FH); g.clip(); g.lineCap = "round"; g.lineJoin = "round";
 px += ((inside ? (mx / W - 0.5) : 0) - px) * 0.04;
 g.drawImage(back, -40 - px * 44, -30 + Math.sin(t * 0.25) * 6, W + 80, FH + 60);
 g.lineWidth = 0.9;
 AX.forEach(function (x) {
-var A = x.a, B = x.b, e = at(B, x.tip), ax = A.x - A.hx, ay = A.y - A.hy, bx = e[0] - x.home[44][0], by = e[1] - x.home[44][1];
-for (var i = 0; i <= 44; i++) { var p = i / 44; x.pts[i][0] = x.home[i][0] + ax * (1 - p) + bx * p; x.pts[i][1] = x.home[i][1] + ay * (1 - p) + by * p; }
-g.strokeStyle = rgba(A.c, 0.26); trail(x.pts, 0, 44); g.stroke(); g.fillStyle = rgba(A.c, 0.55); g.beginPath(); g.arc(e[0], e[1], 2, 0, 6.2832); g.fill();
+var A = x.a, B = x.b, e = at(B, x.tip), h = x.home, ax = A.x - A.hx, ay = A.y - A.hy, bx = e[0] - h[Q][0], by = e[1] - h[Q][1];
+for (var i = 0; i <= Q; i++) { var p = i / Q; x.pts[i][0] = h[i][0] + ax * (1 - p) + bx * p; x.pts[i][1] = h[i][1] + ay * (1 - p) + by * p; }
 });
-N.forEach(function (n) { turn(n, n.dim); });
+/* one path for each colour */
+HUE.forEach(function (c, j) {
+if (j === 2) { return; }
+g.beginPath(); AX.forEach(function (x) { if (x.a.c === c || (j === 0 && x.a.c === HUE[2])) { var p = x.pts; g.moveTo(p[0][0], p[0][1]); for (var i = 1; i <= Q; i++) { g.lineTo(p[i][0], p[i][1]); } } });
+g.strokeStyle = rgba(c, 0.3); g.stroke();
+});
+N.forEach(function (n) { if (n.glow < 0.7) { turn(n, n.dim, n.S); } });
 g.globalCompositeOperation = "lighter";
 if (near > 0.02) { var hg = g.createRadialGradient(mx, my, 0, mx, my, 210); hg.addColorStop(0, "rgba(90,150,255," + 0.2 * near + ")"); hg.addColorStop(1, "rgba(90,150,255,0)"); g.fillStyle = hg; g.fillRect(mx - 210, my - 210, 420, 420); }
-N.forEach(function (n) { var a = Math.min(1, n.glow + Math.max(0, n.v - 0.25) * 0.42); if (a > 0.02) { g.globalAlpha = a; turn(n, n.lit); if (n.glow > 0.1) { var k = 60 * n.glow; g.globalAlpha = n.glow * 0.9; g.drawImage(dotFor(n.c), n.x - k, n.y - k, k * 2, k * 2); } } });
+N.forEach(function (n) { var a = Math.min(1, n.glow + Math.max(0, n.v - 0.42) * 0.55); if (a > 0.06) { g.globalAlpha = a; turn(n, n.lit, n.R); if (n.glow > 0.1) { var k = 60 * n.glow; g.globalAlpha = n.glow * 0.9; g.drawImage(dotFor(n.c), n.x - k, n.y - k, k * 2, k * 2); } } });
 g.globalAlpha = 1;
 bolts.forEach(function (b) {
-var p = b.x.pts, h = Math.min(44, Math.round(b.p * 44)), s = Math.max(0, Math.round((b.p - 0.3) * 44)), c = b.x.a.c; if (h <= s) { return; }
-trail(p, s, h); g.lineWidth = 6; g.strokeStyle = rgba(c, 0.16); g.stroke(); g.lineWidth = 2.2; g.strokeStyle = rgba(c, 0.6); g.stroke();
-trail(p, Math.max(s, h - 6), h); g.lineWidth = 1.5; g.strokeStyle = "rgba(255,255,255,.9)"; g.stroke();
-if (b.p < 1) { g.drawImage(dotFor(c), p[h][0] - 11, p[h][1] - 11, 22, 22); } else { var f = 1 - (b.p - 1) / 0.3, z = 16 + 16 * (1 - f); g.globalAlpha = f; g.drawImage(dotFor(b.x.b.c), p[44][0] - z, p[44][1] - z, z * 2, z * 2); g.globalAlpha = 1; }
+var p = b.x.pts, h = Math.min(1, b.p) * Q, s = Math.max(0, b.p - 0.3) * Q, c = b.x.a.c; if (h <= s) { return; }
+trail(p, s, h); g.lineWidth = 3.4; g.strokeStyle = rgba(c, 0.5); g.stroke();
+trail(p, Math.max(s, h - 2.2), h); g.lineWidth = 1.5; g.strokeStyle = "rgba(255,255,255,.9)"; g.stroke();
+if (b.p < 1) { var e = on(p, h); g.drawImage(dotFor(c), e[0] - 11, e[1] - 11, 22, 22); } else { var f = 1 - (b.p - 1) / 0.3, z = 16 + 16 * (1 - f); g.globalAlpha = f; g.drawImage(dotFor(b.x.b.c), p[Q][0] - z, p[Q][1] - z, z * 2, z * 2); g.globalAlpha = 1; }
 });
 if (near > 0.04) {
 var pick = [];
@@ -206,42 +217,41 @@ g.globalAlpha = near; g.drawImage(dotFor([120, 180, 255]), mx - 17, my - 17, 34,
 }
 rings.forEach(function (o) { var a = Math.max(0, 1 - o.r / 800); g.beginPath(); g.arc(o.x, o.y, o.r, 0, 6.2832); g.lineWidth = 16; g.strokeStyle = "rgba(70,140,255," + a * 0.16 + ")"; g.stroke(); g.lineWidth = 1.6; g.strokeStyle = "rgba(190,220,255," + a * 0.8 + ")"; g.stroke(); });
 g.globalCompositeOperation = "source-over";
-var s = small ? g.createLinearGradient(0, 0, 0, FH) : g.createLinearGradient(0, 0, W / 2 + 130, 0);
-s.addColorStop(0, "rgba(7,13,31," + (small ? 0.9 : 0.25) + ")"); if (!small) { s.addColorStop(Math.max(0.05, (W / 2 - 470) / (W / 2 + 130)), "rgba(7,13,31,.76)"); } s.addColorStop(small ? 0.38 : 0.76, "rgba(7,13,31," + (small ? 0.78 : 0.66) + ")"); s.addColorStop(small ? 0.56 : 1, "rgba(7,13,31,0)");
-g.fillStyle = s; g.fillRect(0, 0, small ? W : W / 2 + 130, FH);
-var fh = small ? 210 : 90, fb = g.createLinearGradient(0, FH - fh, 0, FH); fb.addColorStop(0, "rgba(5,9,22,0)"); fb.addColorStop(small ? 0.45 : 1, "rgba(5,9,22,.9)"); g.fillStyle = fb; g.fillRect(0, FH - fh, W, fh);
+g.fillStyle = veil1; g.fillRect(0, 0, small ? W : W / 2 + 130, FH); g.fillStyle = veil2; g.fillRect(0, FH - 90, W, 90);
 g.globalCompositeOperation = "lighter";
 F.forEach(function (f) {
-var v = Math.min(1, Math.hypot(f.vx, f.vy) / 160), k = f.r * (4 + 2.4 * v), veil = small ? (f.y < FH * 0.5 ? 0.35 : f.y > FH - 100 && f.y < FH - 14 ? 0.3 : 1) : (f.x < W / 2 && f.y < FH - 14) || (f.x < W / 2 + 190 && f.y > FH - 50 && f.y < FH - 14) ? 0.35 : 1;
+var v = Math.min(1, Math.hypot(f.vx, f.vy) / 160), k = f.r * (4 + 2.4 * v), veil = (small ? f.y < FH * 0.5 : f.x < W / 2 && f.y < FH - 14) ? 0.35 : 1;
 g.globalAlpha = Math.min(1, (f.lie > 0 ? Math.min(1, f.lie / 2) * 0.8 : 0.6 + 0.4 * f.z) * (0.8 + 0.2 * Math.sin(t * 2 + f.ph)) * veil); g.drawImage(dotFor(f.c), f.x - k, f.y - k, k * 2, k * 2);
 });
 g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 g.restore();
 g.fillStyle = "#050916"; g.fillRect(0, FH, W, EEG);
-var row = EEG / 3, left = small ? 20 : Math.max(15, W / 2 - 450), x1 = left + 40, n = Math.min(LEN - 1, Math.round((W - x1) / 1.7)), hot = inside ? Math.min(2, Math.max(0, Math.floor(mx / W * 3))) : -1;
+var row = EEG / 3, left = small ? 20 : Math.max(15, W / 2 - 450), x1 = left + 40, n = Math.min(LEN - 1, Math.round((W - x1) / 1.2)), hot = inside ? Math.min(2, Math.max(0, Math.floor(mx / W * 3))) : -1;
 g.font = "600 12px Inter, system-ui, sans-serif"; g.textBaseline = "middle"; g.lineJoin = "round";
 CH.forEach(function (c, i) {
 var mid = FH + row * (i + 0.5); g.fillStyle = rgba(c.c, 1); g.fillText(c.id, left, mid); g.beginPath();
-for (var k = 0; k <= n; k++) { var yy = mid + Math.tanh(c.y[(head - 1 - n + k + LEN * 2) % LEN] * 0.3) * row * 0.8, xx = x1 + (W - x1) * k / n; if (k) { g.lineTo(xx, yy); } else { g.moveTo(xx, yy); } }
+for (var k = 0; k <= n; k += 3) { var yy = mid + Math.tanh(c.y[(head - 1 - n + k + LEN * 2) % LEN] * 0.3) * row * 0.8, xx = x1 + (W - x1) * k / n; if (k) { g.lineTo(xx, yy); } else { g.moveTo(xx, yy); } }
 g.lineWidth = hot === i ? 1.9 : 1.2; g.strokeStyle = rgba(c.c, hot === i ? 1 : hot < 0 ? 0.75 : 0.5); g.stroke();
 });
 }
-function size() {
+function size(same) {
 var w = cv.clientWidth, h = cv.clientHeight; if (!w || (w === W && h === H)) { return; }
-W = w; H = h; D = Math.min(window.devicePixelRatio || 1, cap); small = W <= 860; FH = H - EEG;
-cv.width = W * D; cv.height = H * D; g.setTransform(D, 0, 0, D, 0, 0); build(); for (var i = 0; i < (first ? LEN : 60); i++) { step(); } first = false; draw();
+W = w; H = h; D = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(1500000 / (w * h))) * [1, 0.75, 0.6][level]; small = W <= 860; FH = H - EEG;
+cv.width = W * D; cv.height = H * D; g.setTransform(D, 0, 0, D, 0, 0); var old = [N, F, rings]; build(); if (same) { rings = old[2]; [N, F].forEach(function (l, j) { l.forEach(function (o, i) { var p = old[j][i]; ["x", "y", "vx", "vy", "q", "w", "v", "glow", "rest", "lie"].forEach(function (k) { if (p && k in p) { o[k] = p[k]; } }); }); }); }
+if (first) { for (var i = 0; i < LEN; i++) { if (Math.random() < 0.02) { CH[i % 3].act = 1; } waves(); } for (i = 0; i < 90; i++) { step(); } first = false; } draw();
 }
-var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, run = !still, seen = true, raf = 0, last = 0, debt = 0, slow = 0;
+var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, run = !still, seen = true, raf = 0, last = 0, slow = 0;
 function tick(now) {
 raf = 0; if (!run || !seen) { return; }
-slow = Math.max(0, slow + (now - last > 34 ? 1 : -1)); if (slow > 60 && cap > 0.75) { cap = D > 1 ? 1 : 0.75; slow = 0; W = 0; size(); }
-debt += Math.min((now - last) / 1000, 0.05); last = now;
-while (debt >= STEP) { step(); debt -= STEP; }
-draw(); raf = requestAnimationFrame(tick);
+raf = requestAnimationFrame(tick); var gap = now - last; if (gap < (level > 1 ? 30 : 14)) { return; } last = now;
+/* too slow for a while: lower resolution, then fewer particles and 30 frames */
+if (level < 2 && gap < 500) { slow = Math.max(0, slow + (gap > 24 ? 1 : -0.5)); if (slow > 24) { level++; slow = 0; W = 0; size(true); } }
+for (var i = Math.max(1, Math.min(3, Math.round(gap / 16.7))); i > 0; i--) { step(); }
+draw();
 }
 function start() { if (!raf && run && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } }
-var say = box.querySelector(".say"), bf = box.querySelector(".fire"), bs = box.querySelector(".stop");
-function words() { say.textContent = L(TXT.hint); bf.textContent = L(TXT.fire); bs.textContent = run ? L(TXT.stop) : L(TXT.go); }
+var bf = box.querySelector(".fire"), bs = box.querySelector(".stop");
+function words() { bf.textContent = L(TXT.fire); bs.textContent = run ? L(TXT.stop) : L(TXT.go); }
 function aim(e) { var b = cv.getBoundingClientRect(), y = e.clientY - b.top; inside = y < FH && !e.target.closest("a,button"); if (inside) { mx = e.clientX - b.left; my = y; if (lx !== null) { pvx += (mx - lx) * 5; pvy += (my - ly) * 5; } lx = mx; ly = my; } else { lx = null; } }
 function send(x, y) { if (!run) { run = true; words(); } if (rings.length < 4) { rings.push({ x: x, y: y, r: 0 }); } start(); }
 box.addEventListener("pointermove", aim);
@@ -254,7 +264,7 @@ bs.addEventListener("click", function () { run = !run; words(); start(); });
 words(); size(); start();
 if (window.IntersectionObserver) { new IntersectionObserver(function (e) { seen = e[0].isIntersecting; start(); }).observe(box); }
 if (window.MutationObserver) { new MutationObserver(words).observe(root, { attributes: true, attributeFilter: ["lang"] }); }
-var wait = 0; function later() { clearTimeout(wait); wait = setTimeout(size, 120); }
+var wait = 0; function later() { clearTimeout(wait); wait = setTimeout(function () { size(); }, 120); }
 if (window.ResizeObserver) { new ResizeObserver(later).observe(box); } else { addEventListener("resize", later); }
 })();
 </script>
