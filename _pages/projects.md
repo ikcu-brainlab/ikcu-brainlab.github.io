@@ -2,7 +2,7 @@
 layout: page
 title: projects
 permalink: /projects/
-description: Interdisciplinary research supported by TÜBİTAK, the European Union's Interreg NEXT MED Programme and İzmir Kâtip Çelebi University.
+description: Interdisciplinary research supported by TÜBİTAK, TÜSEB, the European Union's Interreg NEXT MED Programme and İzmir Kâtip Çelebi University.
 nav: true
 nav_order: 3
 ---
@@ -31,6 +31,36 @@ nav_order: 3
     <dt>Proposed budget</dt><dd>₺1,200,000</dd>
     <dt>Application no.</dt><dd>326S507</dd>
   </dl></aside>
+</div>
+
+<div class="b-feature" id="parathyroid">
+<div class="body">
+<span class="b-status">Funding approved</span>
+<h3>Development of a Parathyroid Adenoma Localization and Clinical Decision Support System Based on the Integration of Multimodal Imaging and Clinical Data with Artificial Intelligence in Primary Hyperparathyroidism</h3>
+<p>This project develops an artificial intelligence model that combines multimodal medical images with clinical data to locate parathyroid adenomas before surgery and support surgical planning.</p>
+<div class="b-kw"><span>Multimodal AI</span><span>Medical imaging</span><span>Clinical decision support</span></div>
+</div>
+<aside><dl>
+<dt>Programme</dt><dd>TÜSEB Group B</dd>
+<dt>Year</dt><dd>2026</dd>
+<dt>Principal investigator</dt><dd>Dr. Ayşegül Özdal</dd>
+<dt>Role</dt><dd>Researcher</dd>
+</dl></aside>
+</div>
+
+<div class="b-feature" id="smart-pr">
+<div class="body">
+<span class="b-status">Funding approved</span>
+<h3>SMART-PR: Development and Pilot Clinical Evaluation of a Parameter-Driven, Explainable Clinical Decision Support Software for Pulmonary Rehabilitation and Ventilator Weaning in Intensive Care</h3>
+<p>This project develops an explainable software that supports clinicians in pulmonary rehabilitation and ventilator weaning decisions in intensive care, and evaluates it in a pilot clinical study.</p>
+<div class="b-kw"><span>Explainability</span><span>Intensive care</span><span>Clinical decision support</span></div>
+</div>
+<aside><dl>
+<dt>Programme</dt><dd>TÜSEB Group B</dd>
+<dt>Year</dt><dd>2026</dd>
+<dt>Principal investigator</dt><dd>Dr. Bülent Pamuk</dd>
+<dt>Role</dt><dd>Researcher</dd>
+</dl></aside>
 </div>
 
 <div class="b-feature" id="medaigency">
