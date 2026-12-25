@@ -12,6 +12,12 @@ nav_order: 6
 <!-- To add news: copy one <div> block to the top of the timeline. -->
 
 <div class="b-timeline">
+<div>
+<div class="b-eyebrow">2026 · Research funding</div>
+<h3>Two projects approved for TÜSEB funding</h3>
+<p>Two projects with Dr. Mehmet Akif Özdemir on the research team have been approved for funding under the TÜSEB Group B Project Support Programme: an AI-based system for locating parathyroid adenomas before surgery, led by Dr. Ayşegül Özdal, and SMART-PR, an explainable decision support software for pulmonary rehabilitation and ventilator weaning in intensive care, led by Dr. Bülent Pamuk.</p>
+<div class="b-links"><a href="{{ '/projects/' | relative_url }}#parathyroid">Parathyroid project <i class="fa-solid fa-arrow-right"></i></a><a href="{{ '/projects/' | relative_url }}#smart-pr">SMART-PR <i class="fa-solid fa-arrow-right"></i></a></div>
+</div>
   <div>
     <div class="b-eyebrow">2026 · Research funding</div>
     <h3>BRAIN Lab project receives TÜBİTAK 1005 funding</h3>
