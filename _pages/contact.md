@@ -18,9 +18,9 @@ nav_order: 7
     <p class="b-muted">Prospective graduate students interested in artificial intelligence, neuroscience, biomedical signal processing, medical imaging and computational healthcare are welcome to contact the lab about research opportunities.</p>
   </div>
   <div class="b-card">
-    <div class="b-eyebrow">Principal investigator</div>
-    <h3 style="margin:.4rem 0 .6rem">Dr. Mehmet Akif Özdemir</h3>
-    <p class="b-muted">Assistant Professor of Biomedical Engineering<br>Director &amp; Principal Investigator, BRAIN Lab<br>Vice Dean, Faculty of Engineering and Architecture</p>
+    <div class="b-eyebrow">Get in touch</div>
+    <h3 style="margin:.4rem 0 .6rem">BRAIN Lab</h3>
+    <p class="b-muted">Department of Biomedical Engineering<br>Director: <a href="{{ '/people/mehmet-akif-ozdemir/' | relative_url }}">Dr. Mehmet Akif Özdemir</a></p>
     <p><i class="fa-solid fa-location-dot" style="color:var(--b-blue);width:1.2rem"></i> İzmir Kâtip Çelebi University<br><span style="margin-left:1.2rem">Balatçık Campus, Çiğli</span><br><span style="margin-left:1.2rem">35620 İzmir, Türkiye</span></p>
     <p><i class="fa-solid fa-envelope" style="color:var(--b-blue);width:1.2rem"></i> <a href="mailto:makif.ozdemir@ikcu.edu.tr">makif.ozdemir@ikcu.edu.tr</a></p>
   </div>

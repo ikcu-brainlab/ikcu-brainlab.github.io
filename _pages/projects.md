@@ -44,7 +44,6 @@ nav_order: 3
 <dt>Programme</dt><dd>TÜSEB Group B</dd>
 <dt>Year</dt><dd>2026</dd>
 <dt>Principal investigator</dt><dd>Dr. Ayşegül Özdal</dd>
-<dt>Role</dt><dd>Researcher</dd>
 </dl></aside>
 </div>
 
@@ -59,7 +58,6 @@ nav_order: 3
 <dt>Programme</dt><dd>TÜSEB Group B</dd>
 <dt>Year</dt><dd>2026</dd>
 <dt>Principal investigator</dt><dd>Dr. Bülent Pamuk</dd>
-<dt>Role</dt><dd>Researcher</dd>
 </dl></aside>
 </div>
 
@@ -75,7 +73,6 @@ nav_order: 3
   <aside><dl>
     <dt>Programme</dt><dd>European Union · Interreg NEXT MED</dd>
     <dt>Duration</dt><dd>2025–2028</dd>
-    <dt>Role</dt><dd>Senior Researcher / Technical Manager</dd>
     <dt>Total consortium budget</dt><dd>€2,501,360</dd>
   </dl></aside>
 </div>
@@ -83,40 +80,22 @@ nav_order: 3
 ## Ongoing projects
 
 <div class="b-list">
-  <div><div class="meta">IKCU BAP · GAP · 2026–2027</div><h4>Human–AI Collaboration for Sustainable Education: Neurophysiological Foundations and Predictive Modeling of Cognitive Load Dynamics</h4><p>Investigation of the neurophysiological mechanisms underlying human–AI interaction and cognitive workload through predictive computational modeling.</p><div class="sub">Principal Investigator · ₺150,000 · 2026-GAP-MÜMF-0005</div></div>
-  <div><div class="meta">IKCU BAP · TETAP · 2026</div><h4>Pathogenicity Analysis and Classification of Missense Genetic Variants</h4><p>Computational approaches for assessing the pathogenic potential of missense genetic variants and supporting genetic data interpretation.</p><div class="sub">Principal Investigator · ₺207,360 · 2026-TETAP-MÜMF-0003</div></div>
-  <div><div class="meta">IKCU BAP · TETAP · 2026</div><h4>A Lightweight Deep Learning Framework for the Functional Classification of Missense Variants</h4><p>Computationally efficient deep learning models for the functional classification of genetic variants.</p><div class="sub">Principal Investigator · ₺160,000 · 2026-TETAP-MÜMF-0004</div></div>
-  <div><div class="meta">IKCU BAP · TYL · 2026–2027</div><h4>AI-Driven Optimization of TiO₂ Photocatalytic Nanomaterials for the Co-Degradation of Medical Microplastics and Pharmaceutical Pollutants</h4><p>Artificial intelligence to optimize photocatalytic nanomaterials for degrading emerging contaminants from healthcare and pharmaceutical activities.</p><div class="sub">Principal Investigator · ₺90,000 · 2026-TYL-FEBE-0022</div></div>
-  <div><div class="meta">IKCU BAP · KDP · 2026</div><h4>Prediction and In Vitro Validation of Synergistic Inactivation Kinetics of Antimicrobial Blue Light and Cold Atmospheric Plasma Using Machine Learning Methods</h4><p>Machine learning models, validated experimentally, to predict the synergistic antimicrobial effects of combined blue light and cold atmospheric plasma.</p><div class="sub">Researcher · ₺70,000 · 2026-KDP-MÜMF-0016</div></div>
-  <div><div class="meta">IKCU BAP · GAP · 2026–2027</div><h4>Development of an AI-Supported, Eco-Efficient Cold Plasma Optimization Model for Sustainable and Chemical-Free Disinfection</h4><p>AI-based optimization strategies for environmentally sustainable, plasma-based disinfection technologies.</p><div class="sub">Researcher · ₺150,000 · 2026-GAP-MÜMF-0013</div></div>
+  <div><div class="meta">IKCU BAP · GAP · 2026–2027</div><h4>Human–AI Collaboration for Sustainable Education: Neurophysiological Foundations and Predictive Modeling of Cognitive Load Dynamics</h4><p>Investigation of the neurophysiological mechanisms underlying human–AI interaction and cognitive workload through predictive computational modeling.</p><div class="sub">Principal investigator: Dr. Mehmet Akif Özdemir · 2026-GAP-MÜMF-0005</div></div>
+  <div><div class="meta">IKCU BAP · TETAP · 2026</div><h4>Pathogenicity Analysis and Classification of Missense Genetic Variants</h4><p>Computational approaches for assessing the pathogenic potential of missense genetic variants and supporting genetic data interpretation.</p><div class="sub">Principal investigator: Dr. Mehmet Akif Özdemir · 2026-TETAP-MÜMF-0003</div></div>
+  <div><div class="meta">IKCU BAP · TETAP · 2026</div><h4>A Lightweight Deep Learning Framework for the Functional Classification of Missense Variants</h4><p>Computationally efficient deep learning models for the functional classification of genetic variants.</p><div class="sub">Principal investigator: Dr. Mehmet Akif Özdemir · 2026-TETAP-MÜMF-0004</div></div>
+  <div><div class="meta">IKCU BAP · TYL · 2026–2027</div><h4>AI-Driven Optimization of TiO₂ Photocatalytic Nanomaterials for the Co-Degradation of Medical Microplastics and Pharmaceutical Pollutants</h4><p>Artificial intelligence to optimize photocatalytic nanomaterials for degrading emerging contaminants from healthcare and pharmaceutical activities.</p><div class="sub">Principal investigator: Dr. Mehmet Akif Özdemir · 2026-TYL-FEBE-0022</div></div>
+  <div><div class="meta">IKCU BAP · KDP · 2026</div><h4>Prediction and In Vitro Validation of Synergistic Inactivation Kinetics of Antimicrobial Blue Light and Cold Atmospheric Plasma Using Machine Learning Methods</h4><p>Machine learning models, validated experimentally, to predict the synergistic antimicrobial effects of combined blue light and cold atmospheric plasma.</p><div class="sub">2026-KDP-MÜMF-0016</div></div>
+  <div><div class="meta">IKCU BAP · GAP · 2026–2027</div><h4>Development of an AI-Supported, Eco-Efficient Cold Plasma Optimization Model for Sustainable and Chemical-Free Disinfection</h4><p>AI-based optimization strategies for environmentally sustainable, plasma-based disinfection technologies.</p><div class="sub">2026-GAP-MÜMF-0013</div></div>
 </div>
 
-<p class="b-muted" style="font-size:.8rem">Project information based on the 2026 CV.</p>
+## Projects started in 2025
 
-## Previous research projects
+<div class="b-list">
+  <div><div class="meta">IKCU BAP · 2025</div><h4>Stroke Lesion Segmentation on Brain Magnetic Resonance Images</h4></div>
+  <div><div class="meta">IKCU BAP · 2025</div><h4>Machine Learning-Based Prediction of the Antimicrobial Effects of Cold Atmospheric Plasma Treatment</h4></div>
+</div>
 
-<p class="b-muted">Projects of the principal investigator before and alongside the founding of the BRAIN Lab in 2025.</p>
-
-| Project | Funding | Period | Role |
-| --- | --- | --- | --- |
-| Identification of Diagnostic and Prognostic EEG Biomarkers and Investigation of rTMS Therapeutic Efficacy in Alzheimer's Disease Using AI | TÜBİTAK 2214-A | 2022–2025 | PI / Fellowship Recipient |
-| Stroke Lesion Segmentation on Brain Magnetic Resonance Images | IKCU BAP | 2025 | Researcher |
-| Machine Learning-Based Prediction of the Antimicrobial Effects of Cold Atmospheric Plasma Treatment | IKCU BAP | 2025 | Researcher |
-| Exploring Interdisciplinary Frontiers in Plasma Medicine: Advancing Antimicrobial Activity | IKCU BAP | 2023–2025 | Researcher |
-| Investigating the Effectiveness of AI-Assisted Neuroimaging Techniques on Human Brain Research | IKCU BAP | 2022–2024 | Researcher |
-| Hand Gesture Classification Using Time-Frequency Analysis and Artificial Intelligence | IKCU BAP | 2022–2024 | Researcher |
-| Quantitative EEG Analysis and Prediction of Clinical Response to rTMS in Stroke Patients Using CNNs | TÜBİTAK 3501 | 2021–2024 | Research Scholar |
-| Quantitative EEG Analysis of rTMS Treatment Response in Stroke Patients | IKCU BAP | 2021–2023 | Researcher |
-| Prediction of Antimicrobial Activity of Cold Atmospheric Plasma-Activated Liquids Using Machine Learning | IKCU BAP | 2022 | Researcher |
-| Investigation of Working Memory Using Functional Near-Infrared Spectroscopy | IKCU BAP | 2019–2021 | Researcher |
-| Emotion Estimation Using EEG Signals and Machine Learning | IKCU BAP | 2019–2021 | Researcher |
-| Consumer Behaviour Analysis Using Image Processing and AI | IKCU BAP | 2019–2020 | Researcher |
-| Development of a Portable ECG Device and Mobile Application | IKCU BAP | 2018–2019 | Researcher |
-| Wearable Wireless ECG Device Design and Prototype Production | TÜBİTAK 2209-B | 2015–2017 | Coordinator |
-
-## Previous international research experience
-
-<div class="b-list"><div><div class="meta">NIMH, USA · Beth Israel Deaconess Medical Center, Harvard Medical School · 2018–2025</div><h4>Reliability of Repetitive TMS-Induced Modulation of Cortical Excitability</h4><p>Investigated the reliability and reproducibility of repetitive transcranial magnetic stimulation protocols and their effects on cortical excitability, contributing to more reliable neuromodulation methodologies.</p><div class="sub">Grant R01MH115949 · Total grant budget $3,152,721 · Role: Researcher</div></div></div>
+<p class="b-muted">Looking for earlier work? See the <a href="{{ '/people/mehmet-akif-ozdemir/' | relative_url }}#projects">PI's projects</a>.</p>
 
 ## Emerging research directions
 

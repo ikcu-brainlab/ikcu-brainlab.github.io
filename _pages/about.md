@@ -25,8 +25,9 @@ latest_posts:
     <h2 style="margin-top:.4rem">From biomedical data to intelligent healthcare</h2>
   </div>
   <div>
-    <p>Led by <a href="{{ '/people/' | relative_url }}">Dr. Mehmet Akif Özdemir</a>, the BRAIN Lab is an interdisciplinary laboratory at İzmir Kâtip Çelebi University, Türkiye, working at the intersection of artificial intelligence, neuroscience, biomedical engineering, signal processing and medical imaging.</p>
+    <p>Founded in 2025 at İzmir Kâtip Çelebi University, Türkiye, the BRAIN Lab is an interdisciplinary laboratory working at the intersection of artificial intelligence, neuroscience, biomedical engineering, signal processing and medical imaging.</p>
     <p>From neural activity and physiological signals to medical images, cellular responses and molecular data, we study how AI can turn complex biomedical information into meaningful, actionable knowledge, supporting early diagnosis, predictive and personalized medicine, and next-generation digital health.</p>
+    <div class="b-links"><a href="{{ '/people/' | relative_url }}">Meet the team <i class="fa-solid fa-arrow-right"></i></a></div>
   </div>
 </div>
 
@@ -67,6 +68,18 @@ latest_posts:
     <p>AI-enabled solutions for healthcare emergency preparedness and crisis response across the Mediterranean.</p>
   </div>
 </div>
+
+<div class="b-links"><a href="{{ '/projects/' | relative_url }}">All projects <i class="fa-solid fa-arrow-right"></i></a></div>
+
+<div class="b-eyebrow" style="margin-top:2.6rem">Recent publications</div>
+<h2 style="margin-top:.4rem">Latest from the lab</h2>
+
+{% comment %} The four newest journal articles in _data/publications.yml {% endcomment %}
+{% assign recent = site.data.publications | where_exp: "p", "p.year >= 2025" | where: "type", "journal" %}
+<div class="b-list">
+{% for p in recent limit: 4 %}<div><div class="meta">{{ p.year }} · {{ p.venue | split: "," | first }}</div><h4>{% if p.doi %}<a href="{{ p.doi }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h4><p>{{ p.authors | replace: ";", "," }}</p></div>
+{% endfor %}</div>
+<div class="b-links"><a href="{{ '/publications/' | relative_url }}">All publications <i class="fa-solid fa-arrow-right"></i></a></div>
 
 <div class="b-split" style="margin-top:2.6rem">
   <div>
