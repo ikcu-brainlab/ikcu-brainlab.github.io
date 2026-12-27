@@ -11,6 +11,8 @@ nav_order: 5
 
 <p class="b-lead">We support open science and reproducible research. Sharing datasets, code and computational resources makes research more transparent and helps build more reliable AI methods.</p>
 
+<p class="b-muted">The resources below come from the principal investigator's earlier research.</p>
+
 <div class="b-list">
   <div>
     <div class="meta"><i class="fa-solid fa-database"></i> Dataset · Mendeley Data · Data in Brief</div>
