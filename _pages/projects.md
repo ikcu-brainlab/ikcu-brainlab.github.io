@@ -15,6 +15,23 @@ nav_order: 3
 
 ## Featured projects
 
+<div class="b-feature" id="potentiai">
+<div class="body">
+<span class="b-status">Seal of Excellence</span>
+<h3>PotentiAI: Smart Electrochemical Measurement Platform</h3>
+<p>PotentiAI is a portable, battery-free, smartphone-powered electrochemical measurement platform that measures current responses to controlled electrical potentials for biosensor development, research and education.</p>
+<p>Its AI-assisted analysis identifies signal artifacts and assesses measurement quality, supporting more reliable interpretation of electrochemical data.</p>
+<div class="b-kw"><span>Electrochemical measurement</span><span>Biosensors</span><span>Artificial intelligence</span><span>Signal quality</span></div>
+</div>
+<aside><dl>
+<dt>Programme</dt><dd>TÜBİTAK 1812 BiGG</dd>
+<dt>Call</dt><dd>2026-2</dd>
+<dt>Founder and venture lead</dt><dd>Prof. Dr. Mustafa Şen</dd>
+<dt>AI and signal processing technical advisor</dt><dd>Dr. Mehmet Akif Özdemir</dd>
+<dt>Hardware and mobile app development</dt><dd>Ece Minel Bursalı</dd>
+</dl></aside>
+</div>
+
 <div class="b-feature" id="ast">
   <div class="body">
     <span class="b-status">Funding approved</span>
