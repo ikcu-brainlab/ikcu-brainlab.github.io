@@ -13,6 +13,12 @@ nav_order: 6
 
 <div class="b-timeline">
 <div>
+<div class="b-eyebrow">2026 · Research achievement</div>
+<h3>PotentiAI awarded the TÜBİTAK BiGG Seal of Excellence</h3>
+<p>PotentiAI, a portable, battery-free and smartphone-powered electrochemical measurement platform with AI-assisted signal analysis, has been awarded the Seal of Excellence in the 2026-2 call of the TÜBİTAK 1812 Investment-Based Entrepreneurship Support Programme (BiGG). The venture is led by its founder, Prof. Dr. Mustafa Şen, with Dr. Mehmet Akif Özdemir as AI and signal processing technical advisor and Ece Minel Bursalı responsible for hardware and mobile app development.</p>
+<div class="b-links"><a href="{{ '/projects/' | relative_url }}#potentiai">PotentiAI <i class="fa-solid fa-arrow-right"></i></a></div>
+</div>
+<div>
 <div class="b-eyebrow">2026 · Research funding</div>
 <h3>Two projects approved for TÜSEB funding</h3>
 <p>Two projects with the BRAIN Lab on the research team have been approved for funding under the TÜSEB Group B Project Support Programme: an AI-based system for locating parathyroid adenomas before surgery, led by Dr. Ayşegül Özdal, and SMART-PR, an explainable decision support software for pulmonary rehabilitation and ventilator weaning in intensive care, led by Dr. Bülent Pamuk.</p>
